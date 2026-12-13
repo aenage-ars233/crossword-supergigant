@@ -1,0 +1,6 @@
+.not-found-page {
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+  font-weight: 700;
+}
