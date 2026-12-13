@@ -4,4 +4,6 @@ enum AppRoute {
   Level = '/level/:id',
 }
 
-export {AppRoute};
+const MAX_LIFES = 5;
+
+export {AppRoute, MAX_LIFES};
