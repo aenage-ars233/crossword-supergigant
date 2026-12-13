@@ -1,0 +1,6 @@
+.level-page {
+  display: grid;
+  place-items: center;
+  background-color: lightblue;
+  font-size: 28px;
+}

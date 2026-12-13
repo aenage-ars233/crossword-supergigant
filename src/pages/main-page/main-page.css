@@ -1,0 +1,7 @@
+.main-page__content {
+  display: grid;
+  place-items: center;
+  height: 90%;
+  background-color: lightblue;
+  font-size: 28px;
+}

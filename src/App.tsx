@@ -1,11 +1,12 @@
-import styles from './App.module.css'
+import WelcomePage from './pages/welcome-page/welcome-page';
+import styles from './App.module.css';
 
 function App() {
   return (
     <main className={styles.app}>
-      <h1>Crossword Supergigant</h1>
+      <WelcomePage />
     </main>
   )
 }
 
-export default App
+export default App;
