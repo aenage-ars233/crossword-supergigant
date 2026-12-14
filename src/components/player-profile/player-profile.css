@@ -15,3 +15,11 @@
   color: brown;
   font-weight: 700;
 }
+
+.profile__modal {
+  padding: 25px 40px;
+  background-color: whitesmoke;
+  border-radius: 10px;
+  color: inherit;
+  font-size: 28px;
+}
