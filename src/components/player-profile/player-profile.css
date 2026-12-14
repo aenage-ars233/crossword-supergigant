@@ -1,0 +1,17 @@
+.profile {
+  display: flex;
+  align-items: center;
+  max-width: 350px;
+}
+
+.profile__avatar {
+  display: block;
+  margin-right: 15px;
+  border: 6px solid darkorchid;
+  border-radius: 8px;
+}
+
+.profile__name {
+  color: brown;
+  font-weight: 700;
+}
