@@ -1,7 +1,16 @@
 import type { ReactNode } from "react";
+import { Navigate } from "react-router-dom";
+import { useAppSelector } from "../../hooks";
+import { AppRoute } from "../../const";
 import "./welcome-page.css";
 
 export default function WelcomePage(): ReactNode {
+  const isPlayerAuth = useAppSelector((state) => state.playerData.isAuth);
+
+  if (isPlayerAuth) {
+    return <Navigate to={AppRoute.Main} />
+  }
+
   return (
     <div className="welcome-page">
       <div className="welcome-page__wrapper">
