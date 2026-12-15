@@ -11,3 +11,5 @@ export const incrementLifes = createAction('lifes/incrementLifes');
 export const decrementLifes = createAction('lifes/decrementLifes');
 
 export const restoreLifes = createAction('lifes/restoreLifes');
+
+export const updateLastExitDate = createAction('lastExit/updateLastExitDate');

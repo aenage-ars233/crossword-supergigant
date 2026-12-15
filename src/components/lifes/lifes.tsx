@@ -46,7 +46,7 @@ export default function Lifes(): ReactElement {
         {lifes === MAX_LIFES && 'Все'}
         {lifes < MAX_LIFES && timerString}
       </p>
-      {lifes < MAX_LIFES && <span className="lifes__plus" />}
+      <span className="lifes__plus" />
     </a>
   );
 }
