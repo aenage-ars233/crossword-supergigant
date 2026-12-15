@@ -1,6 +1,7 @@
 import { createReducer } from '@reduxjs/toolkit';
-import { setAuth, setPlayerName, setAvatar } from './action';
+import { setAuth, setPlayerName, setAvatar, incrementLifes, decrementLifes, restoreLifes } from './action';
 import { getPlayerData } from '../services/player-data';
+import { MAX_LIFES } from '../const';
 
 const initialState = {
   playerData: getPlayerData(),
@@ -16,6 +17,15 @@ const reducer = createReducer(initialState, (builder) => {
     })
     .addCase(setAvatar, (state, action) => {
       state.playerData.avatar = action.payload;
+    })
+    .addCase(incrementLifes, (state) => {
+      state.playerData.lifes++;
+    })
+    .addCase(decrementLifes, (state) => {
+      state.playerData.lifes--;
+    })
+    .addCase(restoreLifes, (state) => {
+      state.playerData.lifes = MAX_LIFES;
     });
 });
 

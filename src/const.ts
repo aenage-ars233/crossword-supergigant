@@ -6,4 +6,6 @@ enum AppRoute {
 
 const MAX_LIFES = 5;
 
-export {AppRoute, MAX_LIFES};
+const LIFE_RESTORE_TIMER = 30;
+
+export {AppRoute, MAX_LIFES, LIFE_RESTORE_TIMER};

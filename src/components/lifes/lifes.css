@@ -1,0 +1,59 @@
+.lifes {
+  display: flex;
+  align-items: center;
+  width: 205px;
+}
+
+.lifes__count {
+  position: relative;
+  margin-right: 15px;
+}
+
+.lifes__count-icon {
+  display: block;
+}
+
+.lifes__count b {
+  position: absolute;
+  top: 10px;
+  left: 25px;
+  color: white;
+  font-weight: 700;
+  font-size: 35px;
+}
+
+.lifes__timer {
+  margin-right: 10px;
+  font-weight: 700;
+  color: black;
+}
+
+.lifes__plus {
+  position: relative;
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  background-color: green;
+  border-radius: 6px;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 9px;
+    left: 4px;
+    width: 12px;
+    height: 2px;
+    background-color: white;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 9px;
+    left: 4px;
+    width: 12px;
+    height: 2px;
+    transform: rotate(-90deg);
+    background-color: white;
+  }
+}

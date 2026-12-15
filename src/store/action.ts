@@ -5,3 +5,9 @@ export const setAuth = createAction('playerProfile/setAuth');
 export const setPlayerName = createAction<string>('playerProfile/setName');
 
 export const setAvatar = createAction<string>('playerProfile/setAvatar');
+
+export const incrementLifes = createAction('lifes/incrementLifes');
+
+export const decrementLifes = createAction('lifes/decrementLifes');
+
+export const restoreLifes = createAction('lifes/restoreLifes');
