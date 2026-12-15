@@ -205,3 +205,105 @@ input[type="radio"]:checked + .profile-modal__avatar-label > .profile-modal__ava
     background-color: rgb(1 92 1);
   }
 }
+
+.profile-modal__progress-text {
+  margin: 0;
+}
+
+.profile-modal__progress-text b {
+  color: rgb(41 95 245);
+}
+
+.profile-modal__progress-reset {
+  display: block;
+  margin: 0 auto;
+  margin-top: 50px;
+  border: none;
+  padding: 12px 25px 13px;
+  font: inherit;
+  cursor: pointer;
+  background-color: red;
+  color: #fff;
+  border-radius: 10px;
+
+  &:hover {
+    background-color: rgb(180 3 3);
+  }
+
+  &:active {
+    background-color: rgb(136 1 1);
+  }
+}
+
+.profile-reset {
+  width: 550px;
+  border: 12px solid rgb(252 204 150);
+  background-color: whitesmoke;
+  border-radius: 10px;
+  color: inherit;
+  font-size: 28px;
+}
+
+.profile-reset__header {
+  padding-bottom: 20px;
+  background-color: rgb(252 204 150);
+}
+
+.profile-reset__title {
+  margin: 0;
+  font-size: 30px;
+  text-align: center;
+}
+
+.profile-reset__content {
+  padding: 15px 20px;
+  background-color: rgb(253 235 235);
+}
+
+.profile-reset__text {
+  margin: 0;
+  margin-bottom: 35px;
+  font-size: 25px;
+  text-align: center;
+}
+
+.profile-reset__buttons {
+  display: flex;
+  justify-content: space-between;
+}
+
+.profile-reset__cancel {
+  border: none;
+  padding: 12px 25px 13px;
+  font: inherit;
+  cursor: pointer;
+  background-color: blue;
+  color: #fff;
+  border-radius: 10px;
+
+  &:hover {
+    background-color: rgb(2 2 184);
+  }
+
+  &:active {
+    background-color: rgb(1 1 158);
+  }
+}
+
+.profile-reset__reset {
+  border: none;
+  padding: 12px 25px 13px;
+  font: inherit;
+  cursor: pointer;
+  background-color: red;
+  color: #fff;
+  border-radius: 10px;
+
+  &:hover {
+    background-color: rgb(180 3 3);
+  }
+
+  &:active {
+    background-color: rgb(136 1 1);
+  }
+}

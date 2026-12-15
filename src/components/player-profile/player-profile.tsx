@@ -3,6 +3,7 @@ import type { ReactElement, SyntheticEvent } from 'react';
 import Modal from '../modal/modal';
 import { useAppSelector, useAppDispatch } from '../../hooks';
 import { setPlayerName, setAvatar } from '../../store/action';
+import { clearPlayerData } from '../../services/player-data';
 import { avatars } from '../../data/avatars';
 import './player-profile.css';
 
@@ -11,7 +12,8 @@ type ActiveTab = 'profile' | 'progress';
 export default function PlayerProfile(): ReactElement {
   const [isModalOpened, setIsModalOpened] = useState<boolean>(false);
   const [activeTab, setActiveTab] = useState<ActiveTab>('profile');
-  const { name, avatar } = useAppSelector((state) => state.playerData);
+  const [isResetModalOpened, setIsResetModalOpened] = useState<boolean>(false);
+  const { name, avatar, currentLevel } = useAppSelector((state) => state.playerData);
 
   const playerNameRef = useRef<HTMLInputElement>(null);
   const avatarPreviewRef = useRef<HTMLImageElement>(null);
@@ -21,6 +23,11 @@ export default function PlayerProfile(): ReactElement {
   function closeModal() {
     setActiveTab('profile');
     setIsModalOpened(false);
+  }
+
+  function closeResetModal() {
+    setIsResetModalOpened(false);
+    setIsModalOpened(true);
   }
 
   const handleProfileClick = (evt: SyntheticEvent<HTMLAnchorElement>) => {
@@ -52,6 +59,11 @@ export default function PlayerProfile(): ReactElement {
       dispatch(setAvatar(playerAvatar));
       closeModal();
     }
+  }
+
+  const handleProgressReset = () => {
+    clearPlayerData();
+    location.reload();
   }
 
   return (
@@ -128,9 +140,31 @@ export default function PlayerProfile(): ReactElement {
           </div>
           )}
           {activeTab === 'progress' && (
-          <div className="profile-modal__content">Прогресс</div>
+          <div className="profile-modal__content">
+            <p className="profile-modal__progress-text">Пройдено уровней: <b>{currentLevel - 1}</b></p>
+            <button className="profile-modal__progress-reset" type='button' onClick={() => {
+              setIsModalOpened(false);
+              setIsResetModalOpened(true);
+            }}>Сбросить прогресс</button>
+          </div>
           )}
         </section>
+      </Modal>
+      )}
+      {isResetModalOpened && (
+      <Modal onClose={closeResetModal}>
+        <div className="profile-reset">
+          <div className="profile-reset__header">
+            <h3 className="profile-reset__title">Вы уверены?</h3>
+          </div>
+          <div className="profile-reset__content">
+            <p className="profile-reset__text">Это действие необратимо!</p>
+            <div className="profile-reset__buttons">
+              <button className="profile-reset__cancel" type='button' onClick={closeResetModal}>Отмена</button>
+              <button className="profile-reset__reset" type='button' onClick={handleProgressReset}>Сбросить прогресс</button>
+            </div>
+          </div>
+        </div>
       </Modal>
       )}
     </>
