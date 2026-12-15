@@ -134,6 +134,7 @@ input[type="radio"]:checked + .profile-modal__avatar-label > .profile-modal__ava
 }
 
 .profile-modal__edit {
+  position: relative;
   padding: 0 10px;
   flex-grow: 1;
   border-left: 3px solid #1f2937;
@@ -145,6 +146,23 @@ input[type="radio"]:checked + .profile-modal__avatar-label > .profile-modal__ava
   margin-bottom: 30px;
   border: 10px solid darkorchid;
   border-radius: 8px;
+}
+
+.profile-modal__avatar-upload {
+  position: absolute;
+  top: 0;
+  right: 15px;
+  display: grid;
+  place-items: center;
+  padding: 10px;
+  cursor: pointer;
+  background-color: rgb(51 51 252);
+  color: white;
+  border-radius: 8px;
+}
+
+.profile-modal__avatar-upload:hover {
+  background-color: rgb(2 2 184);
 }
 
 .profile-modal__name {

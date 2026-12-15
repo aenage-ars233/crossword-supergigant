@@ -34,6 +34,12 @@ export default function PlayerProfile(): ReactElement {
     }
   }
 
+  const handelAvatarLoad = (file: File) => {
+    if (avatarPreviewRef.current) {
+      avatarPreviewRef.current.src = URL.createObjectURL(file);
+    }
+  };
+
   const handleProfileFormSubmit = (evt: SyntheticEvent<HTMLFormElement, SubmitEvent>) => {
     evt.preventDefault();
     const playerName = playerNameRef.current?.value;
@@ -86,6 +92,35 @@ export default function PlayerProfile(): ReactElement {
               </ul>
               <div className="profile-modal__edit">
                 <img ref={avatarPreviewRef} className="profile-modal__avatar-preview" src={avatar} width={120} height={120} alt="Превью." />
+                <label className="profile-modal__avatar-upload">
+                  <input
+                    className="visually-hidden"
+                    type="file"
+                    name="avatar-upload"
+                    accept="image/png, image/jpeg"
+                    onChange={(evt) => {
+                      const file = evt.target.files?.[0];
+                      if (file) {
+                        handelAvatarLoad(file);
+                      }
+                    }}
+                  />
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M12 3v12" />
+                    <path d="M16 11l-4 4l-4 -4" />
+                    <path d="M3 12a9 9 0 0 0 18 0" />
+                  </svg>
+                </label>
                 <input ref={playerNameRef} className="profile-modal__name" name="player-name" placeholder='Ваше имя' required minLength={2} maxLength={30} defaultValue={name} />
                 <button className="profile-modal__save-button" type='submit'>Сохранить</button>
               </div>
