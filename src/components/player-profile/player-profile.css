@@ -17,7 +17,7 @@
 }
 
 .profile__modal {
-  width: 750px;
+  width: 850px;
   border: 12px solid rgb(252 204 150);
   background-color: whitesmoke;
   border-radius: 10px;
@@ -99,6 +99,91 @@
 }
 
 .profile-modal__content {
-  padding: 20px 60px;
-  text-align: center;
+  padding: 20px;
+  background-color: rgb(253 235 235);
+}
+
+.profile-modal__user-form {
+  display: flex;
+  align-items: flex-start;
+}
+
+.profile-modal__avatar-list {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  width: 360px;
+  margin: 0;
+  margin-right: 10px;
+  padding: 0;
+  list-style-type: none;
+}
+
+.profile-modal__avatar-label {
+  cursor: pointer;
+}
+
+.profile-modal__avatar {
+  display: block;
+  border: 5px solid lightskyblue;
+  border-radius: 5px;
+}
+
+input[type="radio"]:checked + .profile-modal__avatar-label > .profile-modal__avatar {
+  border-color: rgb(65 211 65);
+}
+
+.profile-modal__edit {
+  padding: 0 10px;
+  flex-grow: 1;
+  border-left: 3px solid #1f2937;
+}
+
+.profile-modal__avatar-preview {
+  display: block;
+  margin: 0 auto;
+  margin-bottom: 30px;
+  border: 10px solid darkorchid;
+  border-radius: 8px;
+}
+
+.profile-modal__name {
+  display: block;
+  width: 100%;
+  padding: 12px 25px;
+  margin-bottom: 15px;
+  border: 2px solid gray;
+  background-color: aliceblue;
+  border-radius: 10px;
+  font: inherit;
+
+  &:hover {
+    background-color: rgb(231 242 252);
+  }
+
+  &:focus {
+    outline: none;
+    border: 2px solid rgb(41 194 245);
+  }
+}
+
+.profile-modal__save-button {
+  display: block;
+  border: none;
+  padding: 8px 25px 9px;
+  margin: 0 auto;
+  font: inherit;
+  font-size: 20px;
+  cursor: pointer;
+  background-color: rgb(9 163 9);
+  color: #fff;
+  border-radius: 10px;
+
+  &:hover {
+    background-color: green;
+  }
+
+  &:active {
+    background-color: rgb(1 92 1);
+  }
 }

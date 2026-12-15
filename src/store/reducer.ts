@@ -1,5 +1,5 @@
 import { createReducer } from '@reduxjs/toolkit';
-import { setAuth, setPlayerName } from './action';
+import { setAuth, setPlayerName, setAvatar } from './action';
 import { getPlayerData } from '../services/player-data';
 
 const initialState = {
@@ -13,6 +13,9 @@ const reducer = createReducer(initialState, (builder) => {
     })
     .addCase(setPlayerName, (state, action) => {
       state.playerData.name = action.payload;
+    })
+    .addCase(setAvatar, (state, action) => {
+      state.playerData.avatar = action.payload;
     });
 });
 
