@@ -35,3 +35,9 @@ export function getLifesTimer(timerNumber: number): LifesTimer {
 
   return timer;
 }
+
+export function decrementTimer(timer: LifesTimer): LifesTimer {
+  const totalSeconds = (timer.hours * 3600) + (timer.minutes * 60) + timer.seconds;
+
+  return getLifesTimer(Math.max(totalSeconds - 1, 0));
+}

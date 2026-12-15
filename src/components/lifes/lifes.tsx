@@ -1,18 +1,38 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import type { ReactElement } from 'react';
-import { useAppSelector } from '../../hooks';
+import { useAppSelector, useAppDispatch } from '../../hooks';
+import { incrementLifes } from '../../store/action';
 import { MAX_LIFES, LIFE_RESTORE_TIMER } from '../../const';
-import { getTimerString, getLifesTimer } from '../../utils/lifes';
+import { getTimerString, getLifesTimer, decrementTimer } from '../../utils/lifes';
 import type { LifesTimer } from '../../types/lifes';
 import './lifes.css';
 
 export default function Lifes(): ReactElement {
   const { lifes } = useAppSelector((state) => state.playerData);
-  const [timer, setTimer] = useState<LifesTimer>({
-    hours: getLifesTimer(LIFE_RESTORE_TIMER).hours,
-    minutes: getLifesTimer(LIFE_RESTORE_TIMER).minutes,
-    seconds: getLifesTimer(LIFE_RESTORE_TIMER).seconds,
-  });
+  const dispatch = useAppDispatch();
+  const [timer, setTimer] = useState<LifesTimer>(() => getLifesTimer(LIFE_RESTORE_TIMER));
+
+  useEffect(() => {
+    if (lifes >= MAX_LIFES) {
+      return;
+    }
+
+    const timeout = setTimeout(() => {
+      const isIncrementLifes = timer.hours === 0 && timer.minutes === 0 && timer.seconds === 0;
+
+      if (isIncrementLifes) {
+        dispatch(incrementLifes());
+        setTimer(decrementTimer(getLifesTimer(LIFE_RESTORE_TIMER)));
+        return;
+      }
+
+      const nextTimer = decrementTimer(timer);
+
+      setTimer(nextTimer);
+    }, 1000);
+
+    return () => clearTimeout(timeout);
+  }, [dispatch, lifes, timer]);
 
   const timerString = getTimerString(timer);
 
