@@ -1,9 +1,10 @@
 import { useState, useEffect } from 'react';
 import type { ReactElement } from 'react';
+import Modal from '../modal/modal';
 import { useAppSelector, useAppDispatch } from '../../hooks';
 import { getLastLifesTimer, saveLastLifesTimer, clearLastLifesTimer } from '../../services/last-lifes-timer';
-import { incrementLifes, setLifes, decrementLifes } from '../../store/action';
-import { MAX_LIFES, LIFE_RESTORE_TIMER } from '../../const';
+import { incrementLifes, setLifes, restoreLifes, subtractCoins } from '../../store/action';
+import { MAX_LIFES, LIFE_RESTORE_TIMER, Price } from '../../const';
 import { getTimerString, getLifesTimer, decrementTimer } from '../../utils/lifes';
 import type { LifesTimer } from '../../types/lifes';
 import './lifes.css';
@@ -43,10 +44,11 @@ function getOfflineLifesState(lifes: number, lastExitAt: Date | string | null) {
 }
 
 export default function Lifes(): ReactElement {
-  const { lifes, lastExitAt } = useAppSelector((state) => state.playerData);
+  const { lifes, lastExitAt, coins } = useAppSelector((state) => state.playerData);
   const dispatch = useAppDispatch();
   const [offlineState] = useState(() => getOfflineLifesState(lifes, lastExitAt));
   const [timer, setTimer] = useState<LifesTimer>(offlineState.timer);
+  const [isLifesModalOpened, setIsLifesModalOpened] = useState(false);
 
   useEffect(() => {
     if (offlineState.lifes !== null) {
@@ -84,17 +86,58 @@ export default function Lifes(): ReactElement {
 
   const timerString = getTimerString(timer);
 
+  const handleRestoreClick = () => {
+    if (coins >= Price.RESTORE_LIFES) {
+      dispatch(subtractCoins(Price.RESTORE_LIFES));
+      dispatch(restoreLifes());
+    }
+  }
+
   return (
-    <a className="lifes" href="#" onClick={() => dispatch(decrementLifes())}>
-      <div className="lifes__count">
-        <img className="lifes__count-icon" src='./img/heart.png' width={70} height={70} alt='Количество жизней:' />
-        <b>{lifes}</b>
-      </div>
-      <p className="lifes__timer">
-        {lifes === MAX_LIFES && 'Все'}
-        {lifes < MAX_LIFES && timerString}
-      </p>
-      <span className="lifes__plus" />
-    </a>
+    <>
+      <a className="lifes" href="#" onClick={() => setIsLifesModalOpened(true)}>
+        <div className="lifes__count">
+          <img className="lifes__count-icon" src='./img/heart.png' width={70} height={70} alt='Количество жизней:' />
+          <b>{lifes}</b>
+        </div>
+        <p className="lifes__timer">
+          {lifes === MAX_LIFES && 'Все'}
+          {lifes < MAX_LIFES && timerString}
+        </p>
+        <span className="lifes__plus" />
+      </a>
+      {isLifesModalOpened && (
+      <Modal onClose={() => setIsLifesModalOpened(false)}>
+        <section className="lifes-modal">
+          <div className="lifes-modal__header">
+            <h2 className="lifes-modal__title">Получите жизни!</h2>
+            <button className="lifes-modal__close" type="button" onClick={() => setIsLifesModalOpened(false)}>
+              <span className="visually-hidden">Закрыть окно</span>
+            </button>
+          </div>
+          <div className="lifes-modal__content">
+            <div className="lifes-modal__counter">
+              <img src='./img/heart.png' width={170} height={170} alt='Количество жизней:' />
+              <b>{lifes}</b>
+            </div>
+            {lifes < MAX_LIFES && (
+              <>
+                <p className="lifes-modal__text">До восстановления осталось:</p>
+                <b>{timerString}</b>
+              </>
+            )}
+            {lifes >= MAX_LIFES && (
+              <p className="lifes-modal__text">Все жизни восстановлены!</p>
+            )}
+            <button className="lifes-modal__restore-button" type='button' disabled={lifes >= MAX_LIFES} onClick={handleRestoreClick}>
+              <span>Восполнить</span>
+              <img src='./img/coin.svg' width={30} height={30} alt='Стоимость:' />
+              <b>{Price.RESTORE_LIFES}</b>
+            </button>
+          </div>
+        </section>
+      </Modal>
+      )}
+    </>
   );
 }

@@ -58,3 +58,116 @@
     background-color: white;
   }
 }
+
+.lifes-modal {
+  width: 650px;
+  border: 12px solid rgb(252 204 150);
+  background-color: whitesmoke;
+  border-radius: 10px;
+  color: inherit;
+  font-size: 28px;
+}
+
+.lifes-modal__header {
+  padding-bottom: 20px;
+  background-color: rgb(252 204 150);
+}
+
+.lifes-modal__title {
+  margin: 0;
+  font-size: 36px;
+  text-align: center;
+}
+
+.lifes-modal__close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 40px;
+  height: 40px;
+  border: none;
+  background-color: transparent;
+  cursor: pointer;
+}
+
+.lifes-modal__close::before,
+.lifes-modal__close::after {
+  content: "";
+  position: absolute;
+  top: 17px;
+  width: 40px;
+  height: 3px;
+  background-color: black;
+}
+
+.lifes-modal__close::before {
+  left: 0;
+  transform: rotate(-45deg);
+}
+
+.lifes-modal__close::after {
+  right: 0;
+  transform: rotate(45deg);
+}
+
+.lifes-modal__content {
+  padding: 20px;
+  background-color: rgb(253 235 235);
+  text-align: center;
+}
+
+.lifes-modal__counter {
+  position: relative;
+  margin-bottom: 15px;
+
+  b {
+    position: absolute;
+    top: 50px;
+    left: 278px;
+    color: white;
+    font-weight: 700;
+    font-size: 55px;
+  }
+}
+
+.lifes-modal__text {
+  margin: 0;
+  margin-bottom: 5px;
+}
+
+.lifes-modal__restore-button {
+  display: flex;
+  align-items: center;
+  border: none;
+  padding: 12px 25px 13px;
+  margin: 0 auto;
+  margin-top: 30px;
+  font: inherit;
+  cursor: pointer;
+  background-color: rgb(9 163 9);
+  color: #fff;
+  border-radius: 10px;
+
+  &:hover {
+    background-color: green;
+  }
+
+  &:active {
+    background-color: rgb(1 92 1);
+  }
+
+  &:disabled {
+    background-color: gray;
+    cursor: default;
+  }
+
+  img {
+    display: block;
+    margin-top: 5px;
+    margin-left: 15px;
+  }
+
+  b {
+    margin-left: 10px;
+  }
+}
