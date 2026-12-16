@@ -12,4 +12,4 @@ export const decrementLifes = createAction('lifes/decrementLifes');
 
 export const restoreLifes = createAction('lifes/restoreLifes');
 
-export const updateLastExitDate = createAction('lastExit/updateLastExitDate');
+export const setLifes = createAction<number>('lifes/setLifes');

@@ -5,18 +5,18 @@ import MainPage from "./pages/main-page/main-page";
 import LevelPage from "./pages/level-page/level-page";
 import WelcomePage from './pages/welcome-page/welcome-page';
 import NotFoundPage from "./pages/not-found-page/not-found-page";
-import { useAppDispatch } from "./hooks";
-import { updateLastExitDate } from "./store/action";
+import { getPlayerData, savePlayerData } from "./services/player-data";
 import { AppRoute } from "./const";
 
 function App(): ReactNode {
-  const dispatch = useAppDispatch();
-
   useEffect(() => {
     window.addEventListener('beforeunload', () => {
-      dispatch(updateLastExitDate());
+      savePlayerData({
+        ...getPlayerData(),
+        lastExitAt: new Date(),
+      });
     });
-  }, [dispatch]);
+  }, []);
 
   return (
     <BrowserRouter>

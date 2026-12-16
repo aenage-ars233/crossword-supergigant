@@ -1,5 +1,5 @@
 import { createReducer } from '@reduxjs/toolkit';
-import { setAuth, setPlayerName, setAvatar, incrementLifes, decrementLifes, restoreLifes, updateLastExitDate } from './action';
+import { setAuth, setPlayerName, setAvatar, incrementLifes, decrementLifes, restoreLifes, setLifes } from './action';
 import { getPlayerData } from '../services/player-data';
 import { MAX_LIFES } from '../const';
 
@@ -27,8 +27,11 @@ const reducer = createReducer(initialState, (builder) => {
     .addCase(restoreLifes, (state) => {
       state.playerData.lifes = MAX_LIFES;
     })
-    .addCase(updateLastExitDate, (state) => {
-      state.playerData.lastExitAt = new Date();
+    .addCase(setLifes, (state, action) => {
+      const isNeedUpdate = (action.payload >= 0) && (state.playerData.lifes + action.payload <= MAX_LIFES);
+      if (isNeedUpdate) {
+        state.playerData.lifes = action.payload;
+      }
     });
 });
 

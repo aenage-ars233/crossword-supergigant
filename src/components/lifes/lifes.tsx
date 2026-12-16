@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import type { ReactElement } from 'react';
 import { useAppSelector, useAppDispatch } from '../../hooks';
+import { saveLastLifesTimer, clearLastLifesTimer } from '../../services/last-lifes-timer';
 import { incrementLifes } from '../../store/action';
 import { MAX_LIFES, LIFE_RESTORE_TIMER } from '../../const';
 import { getTimerString, getLifesTimer, decrementTimer } from '../../utils/lifes';
@@ -14,6 +15,7 @@ export default function Lifes(): ReactElement {
 
   useEffect(() => {
     if (lifes >= MAX_LIFES) {
+      clearLastLifesTimer();
       return;
     }
 
@@ -29,6 +31,7 @@ export default function Lifes(): ReactElement {
       const nextTimer = decrementTimer(timer);
 
       setTimer(nextTimer);
+      saveLastLifesTimer(nextTimer);
     }, 1000);
 
     return () => clearTimeout(timeout);
