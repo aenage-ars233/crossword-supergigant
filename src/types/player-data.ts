@@ -5,6 +5,7 @@ export type PlayerData = {
   coins: number,
   lifes: number,
   lastExitAt: Date | string | null,
+  currentGamePart: number,
   currentLevel: number,
   hints: {
     lamps: number,

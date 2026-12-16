@@ -7,6 +7,7 @@ const INIT_DATA: PlayerData = {
   name: '',
   avatar: '/img/avatar-default.png',
   isAuth: false,
+  currentGamePart: 1,
   currentLevel: 1,
   coins: 250,
   lifes: MAX_LIFES,
