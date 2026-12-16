@@ -1,0 +1,41 @@
+.coins {
+  display: flex;
+  align-items: center;
+  width: 175px;
+}
+
+.coins__icon {
+  display: block;
+  margin-right: 10px;
+}
+
+.coins__plus {
+  position: relative;
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  margin-left: 5px;
+  background-color: green;
+  border-radius: 6px;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 9px;
+    left: 4px;
+    width: 12px;
+    height: 2px;
+    background-color: white;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 9px;
+    left: 4px;
+    width: 12px;
+    height: 2px;
+    transform: rotate(-90deg);
+    background-color: white;
+  }
+}

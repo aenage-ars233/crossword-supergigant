@@ -15,3 +15,5 @@ export const restoreLifes = createAction('lifes/restoreLifes');
 export const setLifes = createAction<number>('lifes/setLifes');
 
 export const subtractCoins = createAction<number>('coins/subtractCoins');
+
+export const addCoins = createAction<number>('coins/addCoins');

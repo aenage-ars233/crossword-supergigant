@@ -1,5 +1,5 @@
 import { createReducer } from '@reduxjs/toolkit';
-import { setAuth, setPlayerName, setAvatar, incrementLifes, decrementLifes, restoreLifes, setLifes, subtractCoins } from './action';
+import { setAuth, setPlayerName, setAvatar, incrementLifes, decrementLifes, restoreLifes, setLifes, subtractCoins, addCoins } from './action';
 import { getPlayerData } from '../services/player-data';
 import { MAX_LIFES } from '../const';
 
@@ -39,6 +39,9 @@ const reducer = createReducer(initialState, (builder) => {
     })
     .addCase(subtractCoins, (state, action) => {
       state.playerData.coins -= action.payload;
+    })
+    .addCase(addCoins, (state, action) => {
+      state.playerData.coins += action.payload;
     });
 });
 
