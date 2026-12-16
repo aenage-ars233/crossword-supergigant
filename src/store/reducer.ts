@@ -19,16 +19,20 @@ const reducer = createReducer(initialState, (builder) => {
       state.playerData.avatar = action.payload;
     })
     .addCase(incrementLifes, (state) => {
-      state.playerData.lifes++;
+      if (state.playerData.lifes < MAX_LIFES) {
+        state.playerData.lifes++;
+      }
     })
     .addCase(decrementLifes, (state) => {
-      state.playerData.lifes--;
+      if (state.playerData.lifes > 0) {
+        state.playerData.lifes--;
+      }
     })
     .addCase(restoreLifes, (state) => {
       state.playerData.lifes = MAX_LIFES;
     })
     .addCase(setLifes, (state, action) => {
-      const isNeedUpdate = (action.payload >= 0) && (state.playerData.lifes + action.payload <= MAX_LIFES);
+      const isNeedUpdate = (action.payload >= 0) && (action.payload <= MAX_LIFES);
       if (isNeedUpdate) {
         state.playerData.lifes = action.payload;
       }

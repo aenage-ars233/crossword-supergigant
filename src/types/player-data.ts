@@ -4,7 +4,7 @@ export type PlayerData = {
   isAuth: boolean,
   coins: number,
   lifes: number,
-  lastExitAt: Date | null,
+  lastExitAt: Date | string | null,
   currentLevel: number,
   hints: {
     lamps: number,
