@@ -1,0 +1,39 @@
+.level-button {
+  display: grid;
+  place-items: center;
+  width: 100px;
+  height: 100px;
+  border: none;
+  background-color: blue;
+  color: white;
+  font-size: 30px;
+  font-weight: 700;
+  border-radius: 50%;
+  cursor: pointer;
+
+  &:hover {
+    background-color: rgb(2 2 189);
+  }
+
+  &:active {
+    background-color: rgb(3 3 148);
+  }
+}
+
+.level-button--completed {
+  background-color: rgb(2 189 2);
+  cursor: default;
+
+  &:hover {
+    background-color: rgb(2 189 2);
+  }
+}
+
+.level-button--next {
+  background-color: gray;
+  cursor: default;
+
+  &:hover {
+    background-color: gray;
+  }
+}

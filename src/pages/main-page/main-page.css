@@ -1,6 +1,11 @@
+.main-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: #f5f5f5;
+}
+
 .main-page__content {
-  display: grid;
-  place-items: center;
-  padding: 150px;
-  font-size: 35px;
+  flex-grow: 1;
+  min-height: 100%;
 }

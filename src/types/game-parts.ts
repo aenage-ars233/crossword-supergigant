@@ -1,7 +1,7 @@
 import type { Level } from "./levels";
 import type { Reward } from "./reward";
 
-export type GamePart = {
+export type TGamePart = {
   id: number,
   name: string,
   levels: Level[],
