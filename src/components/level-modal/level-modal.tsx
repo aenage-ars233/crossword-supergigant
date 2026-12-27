@@ -2,7 +2,13 @@ import type { ReactElement } from 'react';
 import { useAppSelector } from '../../hooks';
 import { levels } from '../../data/levels';
 import type { Level } from '../../types/levels';
+import { rusLevelType } from '../../const';
 import './level-modal.css';
+
+const levelTasks = {
+  crossword: 'Отгадайте все определения по горизонтали и вертикали',
+  scanword: 'Отгадайте все определения и заполните поля',
+};
 
 type LevelModalProps = {
   onClose: () => void;
@@ -23,8 +29,8 @@ export default function LevelModal({onClose}: LevelModalProps): ReactElement {
         </button>
       </header>
       <div className="level-modal__content">
-        <span className="level-modal__type">Тип уровня</span>
-        <p className="level-modal__task">Задание уровня</p>
+        <span className="level-modal__type">{rusLevelType[currentLevelInfo.type]}</span>
+        <p className="level-modal__task">{levelTasks[currentLevelInfo.type]}</p>
         <button className="level-modal__play-button" type='button' onClick={handlePlayClick}>Играть</button>
       </div>
     </section>

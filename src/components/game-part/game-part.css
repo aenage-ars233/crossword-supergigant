@@ -1,6 +1,7 @@
 .game-part {
   position: relative;
   width: 100%;
+  min-height: 607px;
   background-color: black;
   background-repeat: no-repeat;
   background-size: cover;
