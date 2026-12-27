@@ -1,5 +1,5 @@
 import { createReducer } from '@reduxjs/toolkit';
-import { setAuth, setPlayerName, setAvatar, incrementLifes, decrementLifes, restoreLifes, setLifes, subtractCoins, addCoins } from './action';
+import { setAuth, setPlayerName, setAvatar, incrementLifes, decrementLifes, restoreLifes, setLifes, subtractCoins, addCoins, incrementCurrentLevel } from './action';
 import { getPlayerData } from '../services/player-data';
 import { MAX_LIFES } from '../const';
 
@@ -17,6 +17,9 @@ const reducer = createReducer(initialState, (builder) => {
     })
     .addCase(setAvatar, (state, action) => {
       state.playerData.avatar = action.payload;
+    })
+    .addCase(incrementCurrentLevel, (state) => {
+      state.playerData.currentLevel++;
     })
     .addCase(incrementLifes, (state) => {
       if (state.playerData.lifes < MAX_LIFES) {

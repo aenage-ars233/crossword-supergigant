@@ -4,6 +4,7 @@ import { Navigate } from 'react-router-dom';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation, A11y } from 'swiper/modules';
 import { useAppSelector } from '../../hooks';
+import { getLevelData } from '../../services/level-data';
 import { AppRoute } from '../../const';
 import Header from '../../components/header/header';
 import GamePart from '../../components/game-part/game-part';
@@ -18,7 +19,12 @@ export default function MainPage(): ReactNode {
   const [isLevelModalOpened, setIsLevelModalOpened] = useState(false);
   const [isLifesModalOpened, setIsLifesModalOpened] = useState(false);
   const [shouldReturnToLevelModal, setShouldReturnToLevelModal] = useState(false);
-  const { isAuth, currentGamePart } = useAppSelector((state) => state.playerData);
+  const { isAuth, currentGamePart, currentLevel } = useAppSelector((state) => state.playerData);
+  const cachedLevelData = getLevelData();
+
+  if (cachedLevelData !== null) {
+    return <Navigate to={`/level/${currentLevel}`} />
+  }
 
   if (!isAuth) {
     return <Navigate to={AppRoute.Welcome} />

@@ -48,7 +48,49 @@
 }
 
 .level-page__body {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
   padding-top: 30px;
   font-size: 50px;
   text-align: center;
+}
+
+.level-page__win {
+  display: flex;
+  align-items: center;
+  border: none;
+  padding: 12px 25px 13px;
+  font: inherit;
+  cursor: pointer;
+  background-color: rgb(9 163 9);
+  color: #fff;
+  border-radius: 10px;
+
+  &:hover {
+    background-color: green;
+  }
+
+  &:active {
+    background-color: rgb(1 92 1);
+  }
+}
+
+.level-page__loss {
+  display: block;
+  border: none;
+  padding: 12px 25px 13px;
+  font: inherit;
+  cursor: pointer;
+  background-color: red;
+  color: #fff;
+  border-radius: 10px;
+
+  &:hover {
+    background-color: rgb(180 3 3);
+  }
+
+  &:active {
+    background-color: rgb(136 1 1);
+  }
 }

@@ -2,11 +2,11 @@ import type { ReactElement } from 'react';
 import { useAppSelector } from '../../hooks';
 import { gameParts } from '../../data/game-parts';
 import './part-progress.css';
-import type { GamePart } from '../../types/game-parts';
+import type { TGamePart } from '../../types/game-parts';
 
 export default function PartProgress(): ReactElement {
   const { currentGamePart, currentLevel } = useAppSelector((state) => state.playerData);
-  const gamePart = gameParts.find((part) => part.id === currentGamePart) as GamePart;
+  const gamePart = gameParts.find((part) => part.id === currentGamePart) as TGamePart;
   const allLevelsCount = gamePart.levels.length;
   const completedLevelsCount = gamePart.levels.findIndex((item) => item.id === currentLevel);
 
