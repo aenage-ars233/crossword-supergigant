@@ -1,13 +1,21 @@
 import type { ReactNode } from "react";
-import { Navigate } from "react-router-dom";
+import { Navigate, useParams } from "react-router-dom";
 import { useAppSelector } from "../../hooks";
 import { AppRoute } from "../../const";
 import "./level-page.css";
 
 export default function LevelPage(): ReactNode {
-  const isPlayerAuth = useAppSelector((state) => state.playerData.isAuth);
+  const { isAuth, currentLevel, lifes } = useAppSelector((state) => state.playerData);
 
-  if (!isPlayerAuth) {
+  const { id } = useParams();
+
+  const isNavigateToMain = (lifes <= 0) || (Number(id) !== currentLevel);
+
+  if (isNavigateToMain) {
+    return <Navigate to={AppRoute.Main} />
+  }
+
+  if (!isAuth) {
     return <Navigate to={AppRoute.Welcome} />
   }
 

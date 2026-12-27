@@ -9,4 +9,44 @@ export const levels: Level[] = [
       subtype: 'crossword',
     },
   },
+  {
+    id: 2,
+    type: 'crossword',
+    slogan: 'Сверлю взглядом',
+    data: {
+      subtype: 'crossword',
+    },
+  },
+  {
+    id: 3,
+    type: 'crossword',
+    slogan: 'Сверлю взглядом',
+    data: {
+      subtype: 'crossword',
+    },
+  },
+  {
+    id: 4,
+    type: 'crossword',
+    slogan: 'Сверлю взглядом',
+    data: {
+      subtype: 'crossword',
+    },
+  },
+  {
+    id: 5,
+    type: 'crossword',
+    slogan: 'Сверлю взглядом',
+    data: {
+      subtype: 'crossword',
+    },
+  },
+  {
+    id: 6,
+    type: 'crossword',
+    slogan: 'Сверлю взглядом',
+    data: {
+      subtype: 'crossword',
+    },
+  },
 ];

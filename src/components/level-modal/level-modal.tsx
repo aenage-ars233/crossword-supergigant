@@ -1,4 +1,5 @@
 import type { ReactElement } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useAppSelector } from '../../hooks';
 import { levels } from '../../data/levels';
 import type { Level } from '../../types/levels';
@@ -12,13 +13,22 @@ const levelTasks = {
 
 type LevelModalProps = {
   onClose: () => void;
+  onLifesRequired: () => void;
 };
 
-export default function LevelModal({onClose}: LevelModalProps): ReactElement {
-  const { currentLevel } = useAppSelector((state) => state.playerData);
+export default function LevelModal({onClose, onLifesRequired}: LevelModalProps): ReactElement {
+  const { currentLevel, lifes } = useAppSelector((state) => state.playerData);
   const currentLevelInfo = levels.find(({id}) => id === currentLevel) as Level;
 
-  const handlePlayClick = () => {};
+  const navigate = useNavigate();
+
+  const handlePlayClick = () => {
+    if (lifes <= 0) {
+      onLifesRequired();
+    } else {
+      navigate(`/level/${currentLevel}`);
+    }
+  };
 
   return (
     <section className="level-modal">

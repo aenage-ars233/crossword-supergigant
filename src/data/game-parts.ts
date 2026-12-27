@@ -1,7 +1,7 @@
-import type { GamePart } from "../types/game-parts";
+import type { TGamePart } from "../types/game-parts";
 import { levels } from "./levels";
 
-export const gameParts: GamePart[] = [
+export const gameParts: TGamePart[] = [
   {
     id: 1,
     name: 'Краснодар',

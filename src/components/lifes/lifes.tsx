@@ -9,6 +9,11 @@ import { getTimerString, getLifesTimer, decrementTimer } from '../../utils/lifes
 import type { LifesTimer } from '../../types/lifes';
 import './lifes.css';
 
+type LifesProps = {
+  isModalOpened?: boolean;
+  onModalClose?: () => void;
+};
+
 function getOfflineLifesState(lifes: number, lastExitAt: Date | string | null) {
   const savedTimer = getLastLifesTimer();
   const timer = savedTimer ?? getLifesTimer(LIFE_RESTORE_TIMER);
@@ -43,12 +48,12 @@ function getOfflineLifesState(lifes: number, lastExitAt: Date | string | null) {
   };
 }
 
-export default function Lifes(): ReactElement {
+export default function Lifes({isModalOpened = false, onModalClose}: LifesProps): ReactElement {
   const { lifes, lastExitAt, coins } = useAppSelector((state) => state.playerData);
   const dispatch = useAppDispatch();
   const [offlineState] = useState(() => getOfflineLifesState(lifes, lastExitAt));
   const [timer, setTimer] = useState<LifesTimer>(offlineState.timer);
-  const [isLifesModalOpened, setIsLifesModalOpened] = useState(false);
+  const [isLocalLifesModalOpened, setIsLocalLifesModalOpened] = useState(false);
 
   useEffect(() => {
     if (offlineState.lifes !== null) {
@@ -93,9 +98,14 @@ export default function Lifes(): ReactElement {
     }
   }
 
+  const handleLifesModalClose = () => {
+    setIsLocalLifesModalOpened(false);
+    onModalClose?.();
+  };
+
   return (
     <>
-      <a className="lifes" href="#" onClick={() => setIsLifesModalOpened(true)}>
+      <a className="lifes" href="#" onClick={() => setIsLocalLifesModalOpened(true)}>
         <div className="lifes__count">
           <img className="lifes__count-icon" src='./img/heart.png' width={70} height={70} alt='Количество жизней:' />
           <b>{lifes}</b>
@@ -106,12 +116,12 @@ export default function Lifes(): ReactElement {
         </p>
         <span className="lifes__plus" />
       </a>
-      {isLifesModalOpened && (
-      <Modal onClose={() => setIsLifesModalOpened(false)}>
+      {(isLocalLifesModalOpened || isModalOpened) && (
+      <Modal onClose={handleLifesModalClose}>
         <section className="lifes-modal">
           <div className="lifes-modal__header">
             <h2 className="lifes-modal__title">Получите жизни!</h2>
-            <button className="lifes-modal__close" type="button" onClick={() => setIsLifesModalOpened(false)}>
+            <button className="lifes-modal__close" type="button" onClick={handleLifesModalClose}>
               <span className="visually-hidden">Закрыть окно</span>
             </button>
           </div>

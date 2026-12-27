@@ -15,7 +15,9 @@ import 'swiper/css';
 import 'swiper/css/navigation';
 
 export default function MainPage(): ReactNode {
-  const [isLevelModalOpened, setIsModalOpened] = useState(false);
+  const [isLevelModalOpened, setIsLevelModalOpened] = useState(false);
+  const [isLifesModalOpened, setIsLifesModalOpened] = useState(false);
+  const [shouldReturnToLevelModal, setShouldReturnToLevelModal] = useState(false);
   const { isAuth, currentGamePart } = useAppSelector((state) => state.playerData);
 
   if (!isAuth) {
@@ -24,9 +26,24 @@ export default function MainPage(): ReactNode {
 
   const initialSlide = Math.max(0, gameParts.findIndex(({ id }) => id === currentGamePart));
 
+  const handleLifesRequired = () => {
+    setShouldReturnToLevelModal(true);
+    setIsLevelModalOpened(false);
+    setIsLifesModalOpened(true);
+  };
+
+  const handleLifesModalClose = () => {
+    setIsLifesModalOpened(false);
+
+    if (shouldReturnToLevelModal) {
+      setShouldReturnToLevelModal(false);
+      setIsLevelModalOpened(true);
+    }
+  };
+
   return (
     <div className="main-page">
-      <Header />
+      <Header isLifesModalOpened={isLifesModalOpened} onLifesModalClose={handleLifesModalClose} />
       <main className="main-page__content">
         <Swiper
           modules={[Navigation, A11y]}
@@ -38,14 +55,14 @@ export default function MainPage(): ReactNode {
         >
           {gameParts.map((gamePart) => (
             <SwiperSlide key={gamePart.id}>
-              <GamePart part={gamePart} onLevelClick={() => setIsModalOpened(true)} />
+              <GamePart part={gamePart} onLevelClick={() => setIsLevelModalOpened(true)} />
             </SwiperSlide>
           ))}
         </Swiper>
       </main>
       {isLevelModalOpened && (
-      <Modal onClose={() => setIsModalOpened(false)}>
-        <LevelModal onClose={() => setIsModalOpened(false)} />
+      <Modal onClose={() => setIsLevelModalOpened(false)}>
+        <LevelModal onClose={() => setIsLevelModalOpened(false)} onLifesRequired={handleLifesRequired} />
       </Modal>
       )}
     </div>
