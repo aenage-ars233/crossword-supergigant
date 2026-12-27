@@ -5,8 +5,10 @@ export const levels: Level[] = [
     id: 1,
     type: 'crossword',
     slogan: 'Сверлю взглядом',
+    lossType: 'mistakes',
     data: {
       subtype: 'crossword',
+      mistakes: 25,
     },
   },
   {

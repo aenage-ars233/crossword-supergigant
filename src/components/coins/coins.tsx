@@ -8,7 +8,7 @@ export default function Coins(): ReactElement {
   return (
     <>
       <a className="coins" href="#">
-        <img className="coins__icon" src="./img/coin.svg" width={50} height={50} alt="Количество монет:" />
+        <img className="coins__icon" src="/img/coin.svg" width={50} height={50} alt="Количество монет:" />
         <b>{coins}</b>
         <span className="coins__plus" />
       </a>

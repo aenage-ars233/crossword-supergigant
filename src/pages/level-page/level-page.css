@@ -1,6 +1,54 @@
 .level-page {
-  display: grid;
-  place-items: center;
-  background-color: lightblue;
-  font-size: 28px;
+  padding: 30px 40px;
+}
+
+.level-page__container {
+  width: 1760px;
+  margin: 0 auto;
+}
+
+.level-page__header {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid black;
+  padding-bottom: 15px;
+}
+
+.level-page__id {
+  margin-right: 60px;
+  color: rgb(124 124 124);
+  font-size: 45px;
+  font-weight: 700;
+}
+
+.level-page__type {
+  margin: 0;
+  margin-right: 25px;
+  padding: 10px 30px;
+  background-color: lightgray;
+  font-size: 20px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: black;
+}
+
+.level-page__slogan {
+  margin: 0;
+  margin-right: 60px;
+  width: 600px;
+  font-size: 30px;
+  color: black;
+}
+
+.level-page__mistakes {
+  margin-right: 80px;
+  font-size: 35px;
+  color: black;
+  font-weight: 700;
+}
+
+.level-page__body {
+  padding-top: 30px;
+  font-size: 50px;
+  text-align: center;
 }
