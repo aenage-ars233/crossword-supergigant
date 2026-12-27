@@ -1,17 +1,21 @@
+import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { Navigate } from 'react-router-dom';
 import { Swiper, SwiperSlide } from 'swiper/react';
-import { Navigation } from 'swiper/modules';
+import { Navigation, A11y } from 'swiper/modules';
 import { useAppSelector } from '../../hooks';
 import { AppRoute } from '../../const';
 import Header from '../../components/header/header';
 import GamePart from '../../components/game-part/game-part';
+import Modal from '../../components/modal/modal';
+import LevelModal from '../../components/level-modal/level-modal';
 import { gameParts } from '../../data/game-parts';
 import './main-page.css';
 import 'swiper/css';
 import 'swiper/css/navigation';
 
 export default function MainPage(): ReactNode {
+  const [isLevelModalOpened, setIsModalOpened] = useState(false);
   const { isAuth, currentGamePart } = useAppSelector((state) => state.playerData);
 
   if (!isAuth) {
@@ -25,7 +29,7 @@ export default function MainPage(): ReactNode {
       <Header />
       <main className="main-page__content">
         <Swiper
-          modules={[Navigation]}
+          modules={[Navigation, A11y]}
           spaceBetween={0}
           slidesPerView={1}
           navigation
@@ -34,11 +38,16 @@ export default function MainPage(): ReactNode {
         >
           {gameParts.map((gamePart) => (
             <SwiperSlide key={gamePart.id}>
-              <GamePart part={gamePart} />
+              <GamePart part={gamePart} onLevelClick={() => setIsModalOpened(true)} />
             </SwiperSlide>
           ))}
         </Swiper>
       </main>
+      {isLevelModalOpened && (
+      <Modal onClose={() => setIsModalOpened(false)}>
+        <LevelModal onClose={() => setIsModalOpened(false)} />
+      </Modal>
+      )}
     </div>
   );
 }
