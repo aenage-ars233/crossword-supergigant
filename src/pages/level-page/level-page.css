@@ -41,10 +41,35 @@
 }
 
 .level-page__mistakes {
+  display: block;
+  width: 100px;
   margin-right: 80px;
   font-size: 35px;
   color: black;
   font-weight: 700;
+}
+
+.level-page__exit-button {
+  display: grid;
+  place-items: center;
+  margin-left: auto;
+  width: 50px;
+  height: 50px;
+  padding: 0;
+  padding-left: 2px;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  background-color: red;
+  color: #fff;
+
+  &:hover {
+    background-color: rgb(180 3 3);
+  }
+
+  &:active {
+    background-color: rgb(136 1 1);
+  }
 }
 
 .level-page__body {
@@ -92,5 +117,174 @@
 
   &:active {
     background-color: rgb(136 1 1);
+  }
+}
+
+.level-page__exit-modal {
+  width: 650px;
+  border: 12px solid rgb(252 204 150);
+  background-color: whitesmoke;
+  border-radius: 10px;
+  color: inherit;
+  font-size: 28px;
+}
+
+.level-page__exit-header {
+  padding-bottom: 20px;
+  background-color: rgb(252 204 150);
+}
+
+.level-page__exit-title {
+  margin: 0;
+  font-size: 36px;
+  text-align: center;
+}
+
+.level-page__exit-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 40px;
+  height: 40px;
+  border: none;
+  background-color: transparent;
+  cursor: pointer;
+}
+
+.level-page__exit-close::before,
+.level-page__exit-close::after {
+  content: "";
+  position: absolute;
+  top: 17px;
+  width: 40px;
+  height: 3px;
+  background-color: black;
+}
+
+.level-page__exit-close::before {
+  left: 0;
+  transform: rotate(-45deg);
+}
+
+.level-page__exit-close::after {
+  right: 0;
+  transform: rotate(45deg);
+}
+
+.level-page__exit-content {
+  padding: 20px;
+  background-color: rgb(253 235 235);
+  text-align: center;
+
+  p {
+    margin: 0;
+    margin-bottom: 40px;
+  }
+}
+
+.level-page__exit {
+  border: none;
+  padding: 12px 25px 13px;
+  font: inherit;
+  cursor: pointer;
+  background-color: red;
+  color: #fff;
+  border-radius: 10px;
+
+  &:hover {
+    background-color: rgb(180 3 3);
+  }
+
+  &:active {
+    background-color: rgb(136 1 1);
+  }
+}
+
+.level-page__loss-modal {
+  width: 650px;
+  border: 12px solid rgb(252 204 150);
+  background-color: whitesmoke;
+  border-radius: 10px;
+  color: inherit;
+  font-size: 28px;
+}
+
+.level-page__loss-modal-header {
+  padding-bottom: 20px;
+  background-color: rgb(252 204 150);
+}
+
+.level-page__loss-modal-title {
+  margin: 0;
+  font-size: 36px;
+  text-align: center;
+}
+
+.level-page__loss-modal-content {
+  padding: 20px;
+  background-color: rgb(253 235 235);
+  text-align: center;
+}
+
+.level-page__loss-modal-reward {
+  margin: 0;
+  margin-bottom: 50px;
+  font-size: 50px;
+  line-height: 75px;
+  font-weight: 700;
+}
+
+.level-page__loss-modal-actions {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+}
+
+.level-page__loss-modal-loss {
+  display: block;
+  border: none;
+  padding: 12px 25px 13px;
+  font: inherit;
+  cursor: pointer;
+  background-color: red;
+  color: #fff;
+  border-radius: 10px;
+
+  &:hover {
+    background-color: rgb(180 3 3);
+  }
+
+  &:active {
+    background-color: rgb(136 1 1);
+  }
+}
+
+.level-page__loss-modal-play {
+  display: flex;
+  align-items: center;
+  border: none;
+  padding: 12px 25px 13px;
+  font: inherit;
+  cursor: pointer;
+  background-color: rgb(9 163 9);
+  color: #fff;
+  border-radius: 10px;
+
+  &:hover {
+    background-color: green;
+  }
+
+  &:active {
+    background-color: rgb(1 92 1);
+  }
+
+  img {
+    display: block;
+    margin-top: 5px;
+    margin-left: 15px;
+  }
+
+  b {
+    margin-left: 10px;
   }
 }

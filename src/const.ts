@@ -6,6 +6,7 @@ enum AppRoute {
 
 enum Price {
   RESTORE_LIFES = 90,
+  ADD_MISTAKES = 100,
 }
 
 const winCoins = {
