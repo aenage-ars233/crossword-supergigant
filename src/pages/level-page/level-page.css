@@ -288,3 +288,48 @@
     margin-left: 10px;
   }
 }
+
+.level-page__win-modal {
+  width: 650px;
+  border: 12px solid rgb(252 204 150);
+  background-color: whitesmoke;
+  border-radius: 10px;
+  color: inherit;
+  font-size: 28px;
+}
+
+.level-page__win-modal-header {
+  padding-bottom: 20px;
+  background-color: rgb(252 204 150);
+}
+
+.level-page__win-modal-title {
+  margin: 0;
+  font-size: 36px;
+  text-align: center;
+}
+
+.level-page__win-modal-body {
+  padding: 50px 20px;
+  background-color: rgb(253 235 235);
+  text-align: center;
+}
+
+.level-page__win-modal-link {
+  border: none;
+  padding: 12px 25px 13px;
+  font: inherit;
+  cursor: pointer;
+  background-color: rgb(9 163 9);
+  color: #fff;
+  border-radius: 10px;
+  text-decoration: none;
+
+  &:hover {
+    background-color: green;
+  }
+
+  &:active {
+    background-color: rgb(1 92 1);
+  }
+}

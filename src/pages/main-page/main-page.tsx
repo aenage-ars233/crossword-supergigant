@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import type { ReactNode } from 'react';
 import { Navigate } from 'react-router-dom';
 import { Swiper, SwiperSlide } from 'swiper/react';
+import type { Swiper as SwiperInstance } from 'swiper';
 import { Navigation, A11y } from 'swiper/modules';
 import { useAppSelector } from '../../hooks';
 import { getLevelData } from '../../services/level-data';
@@ -16,11 +17,17 @@ import 'swiper/css';
 import 'swiper/css/navigation';
 
 export default function MainPage(): ReactNode {
+  const swiperRef = useRef<SwiperInstance | null>(null);
   const [isLevelModalOpened, setIsLevelModalOpened] = useState(false);
   const [isLifesModalOpened, setIsLifesModalOpened] = useState(false);
   const [shouldReturnToLevelModal, setShouldReturnToLevelModal] = useState(false);
   const { isAuth, currentGamePart, currentLevel } = useAppSelector((state) => state.playerData);
   const cachedLevelData = getLevelData();
+  const currentSlide = Math.max(0, gameParts.findIndex(({ id }) => id === currentGamePart));
+
+  useEffect(() => {
+    swiperRef.current?.slideTo(currentSlide);
+  }, [currentSlide]);
 
   if (cachedLevelData !== null) {
     return <Navigate to={`/level/${currentLevel}`} />
@@ -29,8 +36,6 @@ export default function MainPage(): ReactNode {
   if (!isAuth) {
     return <Navigate to={AppRoute.Welcome} />
   }
-
-  const initialSlide = Math.max(0, gameParts.findIndex(({ id }) => id === currentGamePart));
 
   const handleLifesRequired = () => {
     setShouldReturnToLevelModal(true);
@@ -57,7 +62,8 @@ export default function MainPage(): ReactNode {
           slidesPerView={1}
           navigation
           direction='horizontal'
-          initialSlide={initialSlide}
+          initialSlide={currentSlide}
+          onSwiper={(swiper) => { swiperRef.current = swiper; }}
         >
           {gameParts.map((gamePart) => (
             <SwiperSlide key={gamePart.id}>

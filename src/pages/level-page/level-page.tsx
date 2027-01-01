@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";
-import { Navigate, useParams, useNavigate } from "react-router-dom";
+import { Navigate, useParams, useNavigate, Link } from "react-router-dom";
 import Coins from "../../components/coins/coins";
 import Modal from "../../components/modal/modal";
 import { getLevelData, saveLevelData, clearLevelData } from "../../services/level-data";
@@ -12,6 +12,7 @@ import "./level-page.css";
 import type { Level } from "../../types/levels";
 
 export default function LevelPage(): ReactNode {
+  const [isWinModalOpened, setIsWinModalOpened] = useState(false);
   const { isAuth, currentLevel, lifes, coins } = useAppSelector((state) => state.playerData);
   const level = levels.find((item) => item.id === currentLevel) as Level;
   const cachedLevelData = getLevelData();
@@ -38,7 +39,7 @@ export default function LevelPage(): ReactNode {
     initializedLevelId.current = levelId;
   }, [id, currentLevel, isAuth, lifes, level.data]);
 
-  const isNavigateToMain = (lifes <= 0) || (Number(id) !== currentLevel);
+  const isNavigateToMain = (lifes <= 0) || (Number(id) !== currentLevel && !isWinModalOpened);
 
   if (isNavigateToMain) {
     return <Navigate to={AppRoute.Main} />
@@ -49,10 +50,10 @@ export default function LevelPage(): ReactNode {
   }
 
   const handleGameWin = () => {
+    setIsWinModalOpened(true);
     clearLevelData();
     dispatch(incrementCurrentLevel());
     dispatch(addCoins(winCoins[level.type]));
-    navigate(AppRoute.Main);
   };
 
   const handleGameLoss = () => {
@@ -132,6 +133,18 @@ export default function LevelPage(): ReactNode {
                 <b>{Price.ADD_MISTAKES}</b>
               </button>
             </div>
+          </div>
+        </section>
+      </Modal>
+      )}
+      {isWinModalOpened && (
+      <Modal>
+        <section className="level-page__win-modal">
+          <header className="level-page__win-modal-header">
+            <h2 className="level-page__win-modal-title">Уровень пройден!</h2>
+          </header>
+          <div className="level-page__win-modal-body">
+            <Link className="level-page__win-modal-link" to={AppRoute.Main}>Продолжить</Link>
           </div>
         </section>
       </Modal>

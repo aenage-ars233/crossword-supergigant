@@ -1,5 +1,6 @@
-import type { ReactElement } from 'react';
-import { useAppSelector } from '../../hooks';
+import { useEffect, type ReactElement } from 'react';
+import { incrementCurrentGamePart } from '../../store/action';
+import { useAppSelector, useAppDispatch } from '../../hooks';
 import { gameParts } from '../../data/game-parts';
 import './part-progress.css';
 import type { TGamePart } from '../../types/game-parts';
@@ -8,11 +9,27 @@ export default function PartProgress(): ReactElement {
   const { currentGamePart, currentLevel } = useAppSelector((state) => state.playerData);
   const gamePart = gameParts.find((part) => part.id === currentGamePart) as TGamePart;
   const allLevelsCount = gamePart.levels.length;
-  const completedLevelsCount = gamePart.levels.findIndex((item) => item.id === currentLevel);
+  const completedLevelsCount = gamePart.levels.filter((item) => item.id < currentLevel).length;
+  const isPartCompleted = completedLevelsCount === allLevelsCount;
+  const hasNextGamePart = gameParts.some((part) => part.id === currentGamePart + 1);
 
-  const progressWidth = allLevelsCount
-    ? Math.max(0, (completedLevelsCount / allLevelsCount) * 100)
-    : 0;
+  const dispatch = useAppDispatch();
+
+  const progressWidth = isPartCompleted
+    ? 100
+    : Math.max(0, (completedLevelsCount / allLevelsCount) * 100);
+
+  useEffect(() => {
+    if (!isPartCompleted || !hasNextGamePart) {
+      return;
+    }
+
+    const timeoutId = window.setTimeout(() => {
+      dispatch(incrementCurrentGamePart());
+    }, 1000);
+
+    return () => window.clearTimeout(timeoutId);
+  }, [currentGamePart, isPartCompleted, hasNextGamePart, dispatch]);
 
   return (
     <>
