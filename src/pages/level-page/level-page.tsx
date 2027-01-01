@@ -12,17 +12,17 @@ import "./level-page.css";
 import type { Level } from "../../types/levels";
 
 export default function LevelPage(): ReactNode {
+  const { id } = useParams();
   const [isWinModalOpened, setIsWinModalOpened] = useState(false);
   const { isAuth, currentLevel, lifes, coins } = useAppSelector((state) => state.playerData);
-  const level = levels.find((item) => item.id === currentLevel) as Level;
+  const level = levels.find((item) => item.id === Number(id)) as Level;
   const cachedLevelData = getLevelData();
-  const levelData = cachedLevelData || level.data;
+  const levelData = isWinModalOpened ? cachedLevelData : cachedLevelData || level.data;
   const [isExitModalOpened, setIsExitModalOpened] = useState(false);
-  const [mistakesCount, setMistakesCount] = useState(levelData.mistakes);
+  const [mistakesCount, setMistakesCount] = useState(levelData?.mistakes);
 
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
-  const { id } = useParams();
   const initializedLevelId = useRef<number | null>(null);
 
   useEffect(() => {
@@ -51,9 +51,9 @@ export default function LevelPage(): ReactNode {
 
   const handleGameWin = () => {
     setIsWinModalOpened(true);
-    clearLevelData();
     dispatch(incrementCurrentLevel());
     dispatch(addCoins(winCoins[level.type]));
+    clearLevelData();
   };
 
   const handleGameLoss = () => {
@@ -81,7 +81,7 @@ export default function LevelPage(): ReactNode {
           <span className="level-page__id">{level.id}</span>
           <h2 className="level-page__type">{rusLevelType[level.type]}</h2>
           <p className="level-page__slogan">{level.slogan}</p>
-          {(level.lossType === 'mistakes' && levelData.mistakes) &&
+          {(level.lossType === 'mistakes' && levelData?.mistakes) &&
             <span className="level-page__mistakes">❌ {mistakesCount}</span>
           }
           <Coins />
